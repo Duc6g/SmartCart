@@ -79,3 +79,102 @@ body{
     align-items: center;
     justify-content: center;
 }
+/* banner */
+.section{
+    width: 100%;
+    min-height: 650px;
+    padding: 100px 10%;
+    display: flex;
+    align-items: center;
+    position: relative;
+    background-image: linear-gradient(90deg, rgba(35, 20, 13, 0.9) 0%, rgba(45, 27, 18, 0.75) 50%, rgba(45, 27, 18, 0.3) 100%),
+    url(https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1600);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.section-banner{
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    position: relative;
+    z-index: 1;
+}
+.title{
+    color: #e0b98a;
+    font-size: 30px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+.subtitle{
+    color: #fff;
+    font-size: 60px;
+    font-weight: 800;
+    line-height: 1.4;
+    margin-bottom: 30px;
+}
+.subtitle span{
+    color: #d9a66f;
+}
+.descrite{
+    color: #f0e5da;
+    font-size: 20px;
+    line-height: 1.8;
+    max-width: 600px;
+    margin-bottom: 30px;
+}
+.banner-buttons{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+.btn{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 25px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+.btn-primary{
+    background: #a66a3f;
+    color: #fff;
+    border: 2px solid #a66a3f;
+}
+.btn-primary:hover{
+    background: #794526;
+    border-color: #794526;
+    transform: translateY(-5px);
+}
+.btn-outline{
+    color: #fff;
+    border: 2px solid #d9a66f;
+    background: transparent;
+}
+.btn-outline:hover{
+    background: #a66a3f;
+    border-color: #a66a3f;
+    transform: translateY(-5px);
+}
+.banner-feature{
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+.feature{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+}
+.feature i{
+    color: #d9a66f;
+    font-size: 20px;
+}
