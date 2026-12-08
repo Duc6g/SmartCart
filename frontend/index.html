@@ -8,41 +8,158 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <main class="banner">
-        <div class="banner-content">
-            <span class="banner-label">
-                Cà phê nguyên chất & thiết bị chuyên nghiêp
-            </span>
-            <h1 class="title">
-                Đánh thức đam mê
-                <span>khơi nguyên cà phê</span>
-            </h1>
-            <p class="banner-subtitle">
-                Khám phá hương vị cà phê nguyên chất, 
-                mày pha cà phê hiện đại và các thiết bị 
-                pha chê chuyên nghiệp. Đồng hành cùng 
-                bạn tạo nên những tách cà phê tuyệt hào.
+    <header class="header">
+        <div class="logo">
+            <a href="index.html">
+                <span>Craft Coffee Co.</span>
+            </a>
+        </div>
+        <nav>
+            <li><a href="#home">Trang Chủ</a></li>
+            <li class="has-submenu">
+                <a href="#">Danh mục <i class="fa-solid fa-chevron-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="/frontend/coffee/coffee.html">Bán tại quán</a></li>
+                    <li><a href="#doanhnghiep">Bán cho doanh nghiệp</a></li>
+                </ul>
+            </li>
+
+            <li class="has-submenu">
+                <a href="#">Sản phẩm <i class="fa-solid fa-chevron-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="/frontend/coffee/product.html">Sản phẩm cà phê</a></li>
+                    <li><a href="#thietbi">Sản phẩm thiết bị</a></li>
+                </ul>
+            </li>
+            <li><a href="#lienhe">Liên hệ</a></li>
+        </nav>
+        <div class="header-icon">
+            <a href="/frontend/page/cart.html" title="Giỏ hàng">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-count">0</span>
+            </a>
+            <a href="/frontend/page/account.html" title="Tài khoản">
+                <i class="fa-solid fa-user"></i>
+            </a>
+        </div>
+    </header>
+    <section class="banner" id="home">
+        <div class="banner-header">
+            <h1>Wellcome to Craft Coffee Co.</h1>
+            <span>Hương vị cà phê - nghệ thuật của sự tinh tế</span>
+            <p>
+                Chúng tôi mang đến những trải nghiệm cà phê đặt biệt,
+                kết hợp giữa hạt cà phê chất lượng cùng với nghệ thuật rang
+                xay và niềm đam mê trong từng tách cà phê.
             </p>
-            <div class="banner-buttons">
-                <button class="btn btn-primary">
-                    <a href="/frontend/coffee/coffee.html">
-                        <i class="fa-solid fa-mug-hot"></i>
-                        Đặt đồ uống tại quán
-                    </a>
-                </button>
-                <button class="btn btn-outline">
-                    <a href="#">
-                        <i class="fa-solid fa-cart-shopping"></i>
-                        giải pháp ca phê cho doanh nghiệp
-                    </a>
-                </button>
-            </div>
-            <div class="banner-list">
-                <span class="banner-card">☕ Cà phê nguyên chất</span>
-                <span class="banner-card">✦ Thiết bị chính hãng</span>
-                <span class="banner-card">✓ Giao hàng toàn quốc</span>
+            <div class="banner-button">
+                <a href="/frontend/coffee/coffee.html" class="banner-btn">
+                    Khám phá sản phẩm cà phê
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <a href="#caphe" class="banner-btn">
+                    Khám phá sản phẩm thiết bị
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <a href="#lienhe" class="banner-btn-outline">
+                    Liên hệ chúng tôi
+                </a>
             </div>
         </div>
-    </main>
+        <div class="banner-bottom">
+            <span>CÀ PHÊ CHẤT LƯỢNG</span>
+            <span>ĐAM MÊ TRONG MỖI TÁCH</span>
+            <span>ĐƯỢC CHẾ TẠO VỚI TÌNH YÊU</span>
+        </div>
+    </section>
+    <section class="contact" id="lienhe">
+        <div class="contact-header">
+            <h2>Liên hệ chúng tôi</h2>
+            <p>
+                Bạn có câu hỏi hoặc cần tư vấn về sản phẩm?
+                Hãy kết nối với Craft Coffee Co. nhé!
+            </p>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Thông tin liên hệ</h3>
+                <p>Chúng tôi luôn sẵn sàng lắng nghe và hỗ trợ bạn.</p>
+                <div class="contact-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <h4>Địa chỉ</h4>
+                        <span>Việt Nam</span>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <div>
+                        <h4>Điện thoại</h4>
+                        <span>0908 123 456</span>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <div>
+                        <h4>Email</h4>
+                        <span>carftcoffee@gmail.com</span>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fa-solid fa-lock"></i>
+                    <div>
+                        <h4>Thời gian hoạt động</h4>
+                        <span>Thứ 2 - Chủ nhật</span>
+                    </div>
+                </div>
+                <div class="contact-socail">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+            
+            <div class="contact-form">
+                <h3>Gửi tin nhắn cho chúng tôi</h3>
+                <form action="#" method="post">
+                    <div class="form-group">
+                        <label>Họ và tên</label>
+                        <input type="text" placeholder="Nhập họ và tên" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="Nhập email của bạn" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Số điện thoại</label>
+                        <input type="tel" placeholder="Nhập số điện thoại" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nội dung</label>
+                        <textarea rows="5" placeholder="NHập nội dung liên hệ..." required></textarea>
+                    </div>
+                    <button type="submit" class="contact-btn">
+                        Gửi tin nhắn
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+    <footer class="footer">
+        <div class="footer-content">
+            <h2>Craft Coffee Co.</h2>
+            <p>Hương vị cà phê nguyên chất và chuyên cung cấp thiết bị cho doanh nghiệp.</p>
+            <div class="footer-social">
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-top">
+            <p>&copy; 2026, Craft Coffee Co. All right reserved</p>
+        </div>
+    </footer>
 </body>
 </html>
