@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang bán coffee</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/coffee.css">
+    <script src="../js/cart.js"></script>
+</head>
+<body>
+    <!-- section header -->
+    <header class="header">
+        <div class="logo">
+            <a href="/frontend/index.html">
+                <span>Craft Coffee Co.</span>
+            </a>
+        </div>
+        <nav>
+            <li><a href="/frontend/index.html#home">Trang Chủ</a></li>
+            
+            <li><a href="#category">Danh mục</a></li>
+
+            <li class="has-submenu">
+                <a href="#">Sản phẩm <i class="fa-solid fa-chevron-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="#product">Sản phẩm nổi bật</a></li>
+                    <li><a href="/frontend/coffee/product.html?category=coffee">Cà phê</a></li>
+                    <li><a href="/frontend/coffee/product.html">Trà trái cây</a></li>
+                    <li><a href="/frontend/coffee/product.html">Trà sữa</a></li>
+                    <li><a href="/frontend/coffee/product.html">Nước ép</a></li>
+                    <li><a href="/frontend/coffee/product.html">Sinh tố</a></li>
+                </ul>
+            </li>
+
+            <li><a href="/frontend/index.html#lienhe">Liên hệ</a></li>
+        </nav>
+        <div class="header-icon">
+            <a href="/frontend/page/cart.html" title="Giỏ hàng">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-count">0</span>
+            </a>
+
+            <a href="/frontend/page/account.html" title="Tài khoản">
+                <i class="fa-solid fa-user"></i>
+            </a>
+        </div>
+    </header>
+    <div class="main">Trang này sẽ cập nhật sau</div>
+    <footer class="footer">
+        <div class="footer-content">
+            <h2>Craft Coffee Co.</h2>
+            <p>Hương vị cà phê nguyên chất và chuyên cung cấp thiết bị cho doanh nghiệp.</p>
+            <div class="footer-social">
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-top">
+            <p>&copy; 2026, Craft Coffee Co. All right reserved</p>
+        </div>
+    </footer>
+</body>
+<style>
+    .main{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font-size: 100px;
+        color: red;
+        min-height: 50vh;
+        text-transform: uppercase;
+    }
+</style>
+</html>
