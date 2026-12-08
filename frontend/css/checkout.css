@@ -250,3 +250,28 @@
     color: #a66a3f;
     text-decoration: underline;
 }
+/* checkout-product */
+.checkout-product-item {
+    padding: 15px 0;
+    border-bottom: 1px solid #eee5dc;
+}
+.checkout-product-info h3 {
+    font-size: 16px;
+    color: #5d3825;
+    margin-bottom: 8px;
+}
+.checkout-product-info p {
+    font-size: 14px;
+    color: #888;
+    margin-bottom: 8px;
+}
+.checkout-product-info strong {
+    font-size: 15px;
+    color: #a0522d;
+}
+input[type="radio"] {
+    pointer-events: none;
+}
+#takeaway-section{
+    display: none;
+}
