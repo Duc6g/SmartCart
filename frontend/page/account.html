@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tài khoản Craft Coffee Co.</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/coffee.css">
+    <link rel="stylesheet" href="../css/account.css">
+    <script src="../js/account.js"></script>
+</head>
+<body>
+    <!-- section header -->
+    <header class="header">
+        <div class="logo">
+            <a href="../coffee/coffee.html">
+                <h1>☕ Craft Coffee Co.</h1>
+            </a>
+        </div>
+        <ul class="menu">
+            <li><a href="../index.html">Trang chủ</a></li>
+            <li><a href="../coffee/coffee.html#category">Danh mục</a></li>
+            <li><a href="../coffee/product.html">Sản phẩm</a></li>
+            <li><a href="../coffee/coffee.html#lienhe">Liên hệ</a></li>
+        </ul>
+        <div class="header-icon">
+            <a href="../page/cart.html" title="Giỏ hàng">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-count">0</span>
+            </a>
+            <a href="account.html" title="Tài khoản">
+                <i class="fa-solid fa-user"></i>
+            </a>
+        </div>
+    </header>
+    <!-- section account -->
+    <section class="account-section">
+        <div class="account-container">
+            <div class="account-image">
+                <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31" alt="">
+                <div class="image-content">
+                    <h2>Craft Coffee Co.</h2>
+                    <p>Hương vị cà phê nguyên chất và chuyên cung cấp thiết bị cho doanh nghiệp.</p>
+                </div>
+            </div>
+
+            <div class="account-form">
+                <!-- đăng nhập -->
+                <div class="form-box" id="loginForm">
+                    <h2>Đăng nhập</h2>
+                    <form>
+                        <div class="input-box">
+                            <label>Email</label>
+                            <div class="input-field">
+                                <i class="fa-solid fa-envelope"></i>
+                                <input type="email" placeholder="Nhập email của bạn" required>
+                            </div>
+                        </div>
+
+                        <div class="input-box">
+                            <label>Mật khẩu</label>
+                            <div class="input-field">
+                                <i class="fa-solid fa-lock"></i>
+                                <input type="password" placeholder="Nhập mật khẩu" required>
+                            </div>
+                        </div>
+
+                        <div class="form-options">
+                            <label>
+                                <input type="checkbox">
+                                Ghi nhớ tài khoản
+                            </label>
+                            <a href="#forgot">Quên mật khẩu</a>
+                        </div>
+
+                        <button type="submit" class="account-btn">Đăng nhập</button>
+                    </form>
+                    <div class="switch-form">
+                        Chưa có tài khoản?
+                        <a href="#" id="showRegister">Đăng ký ngay</a>
+                    </div>
+                </div>
+
+                <!-- Đăng ký -->
+                <div class="form-box hidden" id="registerForm">
+                    <h2>Đăng ký</h2>
+                    <form>
+                        <div class="input-box">
+                            <label>Họ và tên</label>
+                            <div class="input-field">
+                                <i class="fa-solid fa-user"></i>
+                                <input type="text" placeholder="Nhập họ và tên" required>
+                            </div>
+                        </div>
+
+                        <div class="input-box">
+                            <label>Email</label>
+                            <div class="input-field">
+                                <i class="fa-solid fa-envelope"></i>
+                                <input type="email" placeholder="Nhập email" required>
+                            </div>
+                        </div>
+
+                        <div class="input-box">
+                            <label>Mật khẩu</label>
+                            <div class="input-field">
+                                <i class="fa-solid fa-lock"></i>
+                                <input type="password" placeholder="Nhập mật khẩu" required>
+                            </div>
+                        </div>
+
+                        <div class="input-box">
+                            <label>Xác nhân mật khẩu</label>
+                            <div class="input-field">
+                                <i class="fa-solid fa-lock"></i>
+                                <input type="password" placeholder="Nhập mật khẩu" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="account-btn">Đăng ký</button>
+                    </form>
+                    <div class="switch-form">
+                        Đã có tài khoản?
+                        <a href="#" id="showLogin">Đăng nhập</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- section footer -->
+    <footer class="container-footer">
+        <div class="footer-content">
+            <h2>Craft Coffee Co.</h2>
+            <p>Hương vị cà phê nguyên chất và chuyên cung cấp thiết bị cho doanh nghiệp.</p>
+            <div class="footer-social">
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-top">
+            <p>&copy; 2026, Craft Coffee Co. All right reserved</p>
+        </div>
+    </footer>
+</body>
+</html>
