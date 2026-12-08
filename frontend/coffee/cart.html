@@ -25,19 +25,19 @@
             <li class="has-submenu">
                 <a href="#">Sản phẩm <i class="fa-solid fa-chevron-down"></i></a>
                 <ul class="submenu">
-                    <li><a href="#product">Sản phẩm nổi bật</a></li>
+                    <li><a href="/frontend/coffee/product.html?category=all">Tất cả</a></li>
                     <li><a href="/frontend/coffee/product.html?category=coffee">Cà phê</a></li>
-                    <li><a href="/frontend/coffee/product.html">Trà trái cây</a></li>
-                    <li><a href="/frontend/coffee/product.html">Trà sữa</a></li>
-                    <li><a href="/frontend/coffee/product.html">Nước ép</a></li>
-                    <li><a href="/frontend/coffee/product.html">Sinh tố</a></li>
+                    <li><a href="/frontend/coffee/product.html?category=tea">Trà trái cây</a></li>
+                    <li><a href="/frontend/coffee/product.html?category=milktea">Trà sữa</a></li>
+                    <li><a href="/frontend/coffee/product.html?category=juice">Nước ép</a></li>
+                    <li><a href="/frontend/coffee/product.html?category=smoothie">Sinh tố</a></li>
                 </ul>
             </li>
 
             <li><a href="/frontend/index.html#lienhe">Liên hệ</a></li>
         </nav>
         <div class="header-icon">
-            <a href="/frontend/page/cart.html" title="Giỏ hàng">
+            <a href="/frontend/coffee/cart.html" title="Giỏ hàng">
                 <i class="fa-solid fa-cart-shopping"></i>
                 <span class="cart-count">0</span>
             </a>
@@ -48,43 +48,44 @@
         </div>
     </header>
     <!-- Giỏ hàng -->
-    <section class="cart" id="cart">
+    <section class="cart-section">
         <div class="cart-header">
             <h1>Giỏ hàng của bạn</h1>
-            <p>Kiểm tra lại những món đồ uống đã mua.</p>
+            <p>Kiểm tra những sản phẩm bạn đã chọn</p>
         </div>
-        <div class="cart-container">
-            <div class="cart-title">
-                <h2>Sản phẩm đã chọn</h2>
-                <span id="cart-count">0</span>
-            </div>
-            
-            <div class="cart-items" id="cart-items">
+        <div class="cart-layout">
+            <div class="cart-content">
+                <div class="cart-title">
+                    <h2>Sản phẩm trong giỏ hàng</h2>
+                    <button class="clear-cart" type="button">Xóa tất cả</button>
+                </div>
+
+                <div class="cart-list" id="cart-items">
+                </div>
+
+                <a href="/frontend/coffee/coffee.html" class="continue-shopping">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Tiếp tục mua hàng
+                </a>
             </div>
 
-            <a href="../coffee/product.html" class="continue-shopping">
-                <i class="fa-solid fa-arrow-left"></i>
-                Tiếp tục mua hàng
-            </a>
-        </div>
-        <div class="cart-payment">
-            <h2>Tổng hóa đơn</h2>
-            <div class="payment-row">
-                <span>Tạm tính</span>
-                <span id="subtoal">0đ</span>
+            <div class="cart-summary">
+                <h2>Tổng đơn hàng</h2>
+
+                <div class="summary-row">
+                    <span>Tạm tính</span>
+                    <strong id="subtotal">0đ</strong>
+                </div>
+
+                <hr>
+                
+                <div class="summary-row total">
+                    <span>Tổng cộng</span>
+                    <strong id="grand-total">0đ</strong>
+                </div>
+                
+                <button class="btn-checkout" type="button" onclick="checkout()">Tiến hành thanh toán</button>
             </div>
-            <div class="payment-total">
-                <span>Tổng cộng</span>
-                <span id="grand-total">0đ</span>
-            </div>
-            <button class="btn-checkout" onclick="checkout()">
-                Thanh toán
-                <i class="fa-solid fa-arrow-right"></i>
-            </button>
-            <p class="payment-note">
-                <i class="fa-solid fa-shield-halved"></i>
-                Thanh toán an toàn tiện lợi
-            </p>
         </div>
     </section>
     <!-- section footer -->
@@ -104,26 +105,4 @@
         </div>
     </footer>
 </body>
-<script>
-    // ===== XÓA SẢN PHẨM =====
-    document.addEventListener("click", function(event) {
-        const button = event.target.closest(".remove-item");
-        if (!button) return;
-        const id = button.dataset.id;
-        cart = cart.filter(item => item.id !== id);
-        saveCart();
-        renderCart();
-        updateCartCount();
-    });
-</script>
-<script>
-    function checkout() {
-        if (cart.length === 0) {
-            alert("Giỏ hàng đang trống!");
-            return;
-        }
-
-        window.location.href = "checkout.html";
-    }
-</script>
 </html>

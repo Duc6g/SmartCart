@@ -107,96 +107,100 @@ body{
     color: #d9a66f;
     font-size: 20px;
 }
-/* danh mục đồ uống */
+/* section */
 #category{
-    width: 100%;
-    padding: 100px 10%;
+    padding: 80px 10%;
     background: #f8f5f0;
+}
+#product{
+    padding: 80px 10%;
+    background: #fff;
+}
+#product .panel-header{
+    position: relative;
 }
 .panel-header{
     text-align: center;
-    margin-bottom: 50px;
+    margin-bottom: 40px;
 }
 .panel-header h1{
+    font-size: 30px;
     color: #4b2e1f;
-    font-size: 40px;
-    font-weight: 700;
     margin-bottom: 10px;
+    font-weight: 700;
     text-transform: uppercase;
 }
 .panel-header p{
-    color: #927966;
-    font-size: 20px;
-    letter-spacing: 4px;
+    font-size: 16px;
+    color: #777;
     text-transform: capitalize;
 }
+/* danh mục */
 .category-list{
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 30px;
+    gap: 26px;
+    align-items: stretch;
 }
 .category-card{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
     background: #fff;
-    border-radius: 16px;
+    border-radius: 12px;
     overflow: hidden;
     text-align: center;
-    box-shadow: 0 5px 20px rgba(75, 46, 31, 0.08);
-    border: 1px solid #eee5dc;
-    transition: all 0.35s ease;
-    cursor: pointer;
+    text-decoration: none;
+    color: #4b2e1f;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.07);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 .category-card:hover{
-    transform: translateY(-10px);
-    box-shadow: 0 10px 30px rgba(75, 46, 31, 0.16);
-    border-color: #b58b68;
+    transform: translateY(-8px);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.13);
 }
 .category-image{
-    display: block;
     width: 100%;
-    height: 220px;
+    height: 180px;
     object-fit: cover;
-    transition: transform 0.5s ease;
-}
-.category-image img{
-    height: 100%;
-    width: 100%;
-}
-.category-card:hover .category-image{
-    transform: scale(1.08);
+    display: block;
 }
 .category-card h2{
-    color: #4b2e1f;
+    display: block;
+    width: 100%;
+    max-width: 100%;
     font-size: 20px;
-    margin: 20px 10px 10px;
-    transition: color 0.3s ease;
-    text-transform: capitalize;
-}
-.category-card:hover h2{
-    color: #a66b3f;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #4b2e1f;
+    margin: 20px 0 10px;
+    white-space: nowrap;
+    word-wrap: normal;
+    overflow-wrap: normal;
 }
 .category-card p{
-    color: #8b796b;
-    font-size: 14px;
-    line-height: 1.6;
-    padding: 0 10px 24px;
-    margin: 0;
+    width: 100%;
+    padding: 0 10px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #888;
+    margin: 0 0 22px;
 }
-/* Sản phẩm nổi bật */
-#product{
-    padding: 100px 10%;
-    background: #fff;
-}
+/* sản phẩm */
 .panel-more{
-    margin-top: 20px;
+    margin-top: 18px;
 }
 .panel-more a{
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    color: #8b5e3c;
     text-decoration: none;
+    color: #9b633c;
+    font-size: 16px;
     font-weight: 600;
-    transition: 0.3s;
+    transition: 0.3s
 }
 .panel-more a:hover{
     color: #4b2e1f;
@@ -205,63 +209,58 @@ body{
 .panel-list{
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
+    gap: 28px;
 }
 .panel-card{
     background: #fff;
-    border-radius: 16px;
+    border-radius: 14px;
     overflow: hidden;
-    box-shadow: 0 5px 20px rgba(75, 46, 31, 0.10);
-    border: 1px solid #eee6de;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
     transition: 0.3s ease;
 }
 .panel-card:hover{
-    transform: translateY(-10px);
-    box-shadow: 0 10px 30px rgba(75, 46, 31, 0.18);
+    transform: translateY(-8px);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.13);
 }
 .panel-card img{
     width: 100%;
     height: 220px;
     object-fit: cover;
-    transition: 0.4s ease;
-}
-.panel-card:hover img{
-    transform: scale(1.04);
+    display: block;
 }
 .panel-info{
-    padding: 24px;
+    padding: 20px;
 }
 .panel-info h3{
     font-size: 22px;
     color: #4b2e1f;
     margin-bottom: 10px;
-    text-transform: uppercase;
 }
 .panel-info p{
-    color: #887365;
     font-size: 14px;
-    margin-bottom: 20px;
+    color: #777;
     line-height: 1.6;
+    min-height: 46px;
 }
 .panel-info span{
     display: block;
-    color: #a56836;
     font-size: 20px;
     font-weight: 700;
-    margin-bottom: 20px;
+    color: #a66a3f;
+    margin: 16px 0;
 }
-.panel-info button{
+.add-to-cart{
     width: 100%;
     padding: 12px;
     border: none;
-    border-radius: 10px;
-    background: #6f452c;
+    border-radius: 8px;
+    background: #6b4228;
     color: #fff;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 600;
     cursor: pointer;
     transition: 0.3s;
 }
-.panel-info button:hover{
-    background: #3e2619;
+.add-to-cart:hover{
+    background: #9b633c;
 }
