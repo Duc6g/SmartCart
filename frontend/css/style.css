@@ -1,37 +1,26 @@
-
-/* =====================================
-       CRAFT COFFEE CO. - STYLE CSS
-===================================== */
-
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
-
 html {
     scroll-behavior: smooth;
 }
-
 body {
     font-family: 'Segoe UI', Arial, sans-serif;
     background: #faf7f2;
     color: #2e211b;
 }
-
 a {
     text-decoration: none;
     color: inherit;
 }
-
 li {
     list-style: none;
 }
-
 /* =====================================
                 HEADER
 ===================================== */
-
 .header {
     width: 100%;
     height: 85px;
@@ -45,28 +34,22 @@ li {
     top: 0;
     z-index: 1000;
 }
-
 /* Logo */
-
 .logo a {
     font-size: 25px;
     font-weight: 800;
     color: #6f4229;
     letter-spacing: 1px;
 }
-
 /* Navigation */
-
 .header nav {
     display: flex;
     align-items: center;
     gap: 35px;
 }
-
 .header nav li {
     position: relative;
 }
-
 .header nav li > a {
     font-size: 15px;
     font-weight: 600;
@@ -75,18 +58,14 @@ li {
     transition: 0.3s;
     font-weight: 600;
 }
-
 .header nav li > a:hover {
     color: #a66a42;
 }
-
 .header nav li > a i {
     font-size: 11px;
     margin-left: 5px;
 }
-
 /* Submenu */
-
 .submenu {
     position: absolute;
     top: 55px;
@@ -101,44 +80,36 @@ li {
     transform: translateY(10px);
     transition: 0.3s;
 }
-
 .has-submenu:hover .submenu {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
 }
-
 .submenu li a {
     display: block;
     padding: 12px 18px !important;
     font-size: 14px !important;
 }
-
 .submenu li a:hover {
     background: #f6eee7;
     padding-left: 25px !important;
 }
-
 /* Header Icons */
-
 .header-icon {
     display: flex;
     align-items: center;
     gap: 25px;
 }
-
 .header-icon a {
     position: relative;
     font-size: 21px;
     color: #513522;
     transition: 0.3s;
 }
-
 .header-icon a:hover {
     color: #b47a4c;
     transform: translateY(-3px);
 }
-
 .cart-count {
     position: absolute;
     top: -10px;
@@ -153,11 +124,9 @@ li {
     justify-content: center;
     align-items: center;
 }
-
 /* =====================================
                 BANNER
 ===================================== */
-
 .banner {
     min-height: 650px;
     padding: 100px 10% 30px;
@@ -175,11 +144,9 @@ li {
         center/cover no-repeat;
     color: #fff;
 }
-
 .banner-header {
     max-width: 650px;
 }
-
 .banner-header h1 {
     font-size: 55px;
     line-height: 1.2;
@@ -187,7 +154,6 @@ li {
     font-weight: 800;
     letter-spacing: 1px;
 }
-
 .banner-header span {
     display: block;
     font-size: 22px;
@@ -195,7 +161,6 @@ li {
     font-weight: 600;
     margin-bottom: 20px;
 }
-
 .banner-header p {
     font-size: 16px;
     line-height: 1.8;
@@ -203,9 +168,7 @@ li {
     max-width: 580px;
     margin-bottom: 35px;
 }
-
 /* Banner Buttons */
-
 .banner-button {
     display: flex;
     gap: 18px;
@@ -343,25 +306,20 @@ li {
     justify-content: center;
     font-size: 18px;
 }
-
 .contact-item h4 {
     font-size: 15px;
     margin-bottom: 5px;
 }
-
 .contact-item span {
     font-size: 13px;
     color: #ddcfc2;
 }
-
 /* Contact Social */
-
 .contact-socail {
     display: flex;
     gap: 15px;
     margin-top: 35px;
 }
-
 .contact-socail a {
     width: 40px;
     height: 40px;
@@ -373,42 +331,32 @@ li {
     align-items: center;
     transition: 0.3s;
 }
-
 .contact-socail a:hover {
     background: #d09b68;
     transform: translateY(-5px);
 }
-
-/* =====================================
-              CONTACT FORM
-===================================== */
-
 .contact-form {
     background: #fff;
     padding: 40px;
     border-radius: 12px;
     box-shadow: 0 5px 25px rgba(0,0,0,0.06);
 }
-
 .contact-form h3 {
     color: #543723;
     margin-bottom: 30px;
 }
-
-.form-group {
+.form-groups {
     margin-bottom: 22px;
 }
-
-.form-group label {
+.form-groups label {
     display: block;
     font-size: 14px;
     font-weight: 600;
     color: #49372c;
     margin-bottom: 10px;
 }
-
-.form-group input,
-.form-group textarea {
+.form-groups input,
+.form-groups textarea {
     width: 100%;
     padding: 14px 16px;
     border: 1px solid #e3d9d0;
@@ -420,14 +368,13 @@ li {
     font-size: 14px;
     transition: 0.3s;
 }
-
-.form-group input:focus,
-.form-group textarea:focus {
+.form-groups input:focus,
+.form-groups textarea:focus {
     border-color: #a66a42;
     box-shadow: 0 0 0 3px rgba(166,106,66,0.1);
 }
 
-.form-group textarea {
+.form-groups textarea {
     resize: vertical;
     min-height: 130px;
 }
