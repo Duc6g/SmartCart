@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặt hàng thành công - Craft Coffee Co.</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/success.css">
+    <script src="../js/success.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <a href="/frontend/index.html">
+                <span>Craft Coffee Co.</span>
+            </a>
+        </div>
+        <nav>
+            <li><a href="/frontend/index.html#home">Trang Chủ</a></li>
+            
+            <li><a href="/frontend/index.html">Sản phẩm</a></li>
+
+            <li><a href="/frontend/index.html">Danh mục</a></li>
+
+            <li><a href="/frontend/index.html#lienhe">Liên hệ</a></li>
+        </nav>
+        <div class="header-icon">
+            <a href="/frontend/page/cart.html" title="Giỏ hàng">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-count">0</span>
+            </a>
+            <a href="/frontend/page/account.html" title="Tài khoản">
+                <i class="fa-solid fa-user"></i>
+            </a>
+        </div>
+    </header>
+
+    <main class="container-success">
+        <section class="success-header">
+            <div class="success-icon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+
+            <h1>Đặt hàng thành công!</h1>
+
+            <p>Cảm ơn bạn đã lựa chọn Craaft Coffee Co.</p>
+
+            <p class="success-subtitle">
+                Đơn hàng của bạn đã được ghi nhận.
+                Chúng tôi sẽ sớm phục vụ bạn!
+            </p>
+        </section>
+
+        <section class="order-card">
+            <div class="card-header">
+                <h2>
+                    <i class="fa-solid fa-receipt"></i>
+                    Thông tin đơn hàng
+                </h2>
+            </div>
+
+            <div class="order-info">
+                <div class="order-item">
+                    <span>Mã đơn hàng</span>
+                    <strong id="order-id">Đang tải...</strong>
+                </div>
+
+                <div class="order-item">
+                    <span>Ngày đặt hàng</span>
+                    <strong id="order-date">Đang tải...</strong>
+                </div>
+
+                <div class="order-item">
+                    <span>Trạng thái đơn hàng</span>
+                    <strong id="order-status">Đang xử lý</strong>
+                </div>
+
+                <div class="order-item">
+                    <span>Hình thức đặt hàng</span>
+                    <strong id="order-type">Đang tải...</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="order-card">
+            <div class="card-header">
+                <h2>
+                    <i class="fa-solid fa-user"></i>
+                    Thông tin khách hàng
+                </h2>
+            </div>
+
+            <div class="order-info">
+                <div class="info-item">
+                    <span>Họ và tên</span>
+                    <strong id="customer-name">Đang tải...</strong>
+                </div>
+
+                <div class="info-item">
+                    <span>Số điện thoại</span>
+                    <strong id="customer-phone">Đang tải...</strong>
+                </div>
+
+                <div class="info-item">
+                    <span>Hình thức nhận hàng</span>
+                    <strong id="delivery-method">Đang tải...</strong>
+                </div>
+
+                <div class="info-item">
+                    <span>Địa chỉ nhận hàng</span>
+                    <strong id="customer-address">Đang tải...</strong>
+                </div>
+
+                <div class="info-item">
+                    <span>Phương thức thanh toán</span>
+                    <strong id="payment-method">Đang tải...</strong>
+                </div>
+
+                <div class="info-item">
+                    <span>Ghi chú</span>
+                    <strong id="customer-note">Không có</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="order-card">
+            <div class="card-header">
+                <h2>
+                    <i class="fa-solid fa-mug-hot"></i>
+                    Sản phẩm đã đặt
+                </h2>
+            </div>
+
+            <div class="product-list" id="order-products">
+            </div>
+        </section>
+
+        <section class="order-card">
+            <div class="card-header">
+                <h2>
+                    <i class="fa-solid fa-wallet"></i>
+                    Chi tiết thanh toán
+                </h2>
+            </div>
+
+            <div class="payment-summary">
+                <div class="summary-item">
+                    <span>Tổng thanh toán</span>
+                    <strong id="order-total">0đ</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="success-note">
+            <i class="fa-solid fa-circle-info"></i>
+
+            <div>
+                <h3>Cảm ơn bạn đã đặt hàng!</h3>
+
+                <p id="order-message">
+                    Craft Coffee Co. rất vui được phục vụ bạn.
+                    Vui lòng giữ lại mã đơn hàng để tiện tra cứu.
+                </p>
+            </div>
+        </section>
+
+        <section class="success-actions">
+            <a href="/frontend/index.html" class="btn btn-home">
+                <i class="fa-solid fa-house"></i>
+                Về trang chủ
+            </a>
+
+            <a href="/frontend/page/account.html" class="btn btn-account">
+                <i class="fa-solid fa-user"></i>
+                Tài khoản của tôi
+            </a>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <h2>Craft Coffee Co.</h2>
+            <p>Hương vị cà phê nguyên chất và chuyên cung cấp thiết bị cho doanh nghiệp.</p>
+            <div class="footer-social">
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-top">
+            <p>&copy; 2026, Craft Coffee Co. All right reserved</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const confirmButton = document.getElementById("confirm-order");
 
-    // Phí phục vụ (để 0 nếu không tính phí)
+    // Phí phục vụ
     const SERVICE_FEE = 0;
 
     // ======================================
@@ -34,14 +34,15 @@ document.addEventListener("DOMContentLoaded", function () {
     // ======================================
 
     function formatMoney(amount) {
-        return Number(amount).toLocaleString("vi-VN") + "đ";
+        return Number(amount || 0).toLocaleString("vi-VN") + "đ";
     }
 
     // ======================================
-    //          CẬP NHẬT SỐ LƯỢNG GIỎ HÀNG
+    //          CẬP NHẬT GIỎ HÀNG
     // ======================================
 
     function updateCartCount() {
+
         const totalQuantity = cart.reduce((total, item) => {
             return total + Number(item.quantity || 0);
         }, 0);
@@ -60,6 +61,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!checkoutProducts) return;
 
         if (cart.length === 0) {
+
             checkoutProducts.innerHTML = `
                 <div class="empty-checkout">
                     <i class="fa-solid fa-cart-shopping"></i>
@@ -68,16 +70,17 @@ document.addEventListener("DOMContentLoaded", function () {
                 </div>
             `;
 
-            subtotalElement.textContent = "0đ";
-            serviceFeeElement.textContent = "0đ";
-            totalPriceElement.textContent = "0đ";
+            if (subtotalElement) subtotalElement.textContent = "0đ";
+            if (serviceFeeElement) serviceFeeElement.textContent = "0đ";
+            if (totalPriceElement) totalPriceElement.textContent = "0đ";
 
-            confirmButton.disabled = true;
+            if (confirmButton) confirmButton.disabled = true;
+
             updateCartCount();
             return;
         }
 
-        confirmButton.disabled = false;
+        if (confirmButton) confirmButton.disabled = false;
 
         let subtotal = 0;
 
@@ -93,9 +96,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 <div class="checkout-product">
                     <div class="checkout-product-info">
                         <h3>${item.name}</h3>
-                        <p>
-                            ${formatMoney(price)} x ${quantity}
-                        </p>
+                        <p>${formatMoney(price)} x ${quantity}</p>
                     </div>
 
                     <strong>${formatMoney(itemTotal)}</strong>
@@ -106,9 +107,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const total = subtotal + SERVICE_FEE;
 
-        subtotalElement.textContent = formatMoney(subtotal);
-        serviceFeeElement.textContent = formatMoney(SERVICE_FEE);
-        totalPriceElement.textContent = formatMoney(total);
+        if (subtotalElement) {
+            subtotalElement.textContent = formatMoney(subtotal);
+        }
+
+        if (serviceFeeElement) {
+            serviceFeeElement.textContent = formatMoney(SERVICE_FEE);
+        }
+
+        if (totalPriceElement) {
+            totalPriceElement.textContent = formatMoney(total);
+        }
 
         updateCartCount();
     }
@@ -119,21 +128,27 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function updateOrderMethod() {
 
+        if (!dineIn || !takeAway) return;
+
         if (dineIn.checked) {
 
-            tableSection.style.display = "block";
-            takeawaySection.style.display = "none";
+            if (tableSection) tableSection.style.display = "block";
+            if (takeawaySection) takeawaySection.style.display = "none";
 
         } else if (takeAway.checked) {
 
-            tableSection.style.display = "none";
-            takeawaySection.style.display = "block";
-
+            if (tableSection) tableSection.style.display = "none";
+            if (takeawaySection) takeawaySection.style.display = "block";
         }
     }
 
-    dineIn.addEventListener("change", updateOrderMethod);
-    takeAway.addEventListener("change", updateOrderMethod);
+    if (dineIn) {
+        dineIn.addEventListener("change", updateOrderMethod);
+    }
+
+    if (takeAway) {
+        takeAway.addEventListener("change", updateOrderMethod);
+    }
 
     // ======================================
     //          KIỂM TRA THÔNG TIN
@@ -146,32 +161,40 @@ document.addEventListener("DOMContentLoaded", function () {
             return false;
         }
 
+        if (!dineIn || !takeAway || (!dineIn.checked && !takeAway.checked)) {
+            alert("Vui lòng chọn hình thức đặt hàng!");
+            return false;
+        }
+
+        // Kiểm tra mang đi
         if (takeAway.checked) {
 
-            const customerName = document.getElementById("customer-name").value.trim();
-            const customerPhone = document.getElementById("customer-phone").value.trim();
+            const customerName = document.getElementById("customer-name");
+            const customerPhone = document.getElementById("customer-phone");
 
-            if (!customerName) {
+            if (!customerName || !customerName.value.trim()) {
                 alert("Vui lòng nhập họ và tên!");
-                document.getElementById("customer-name").focus();
+                if (customerName) customerName.focus();
                 return false;
             }
 
-            if (!customerPhone) {
+            if (!customerPhone || !customerPhone.value.trim()) {
                 alert("Vui lòng nhập số điện thoại!");
-                document.getElementById("customer-phone").focus();
+                if (customerPhone) customerPhone.focus();
                 return false;
             }
 
+            const phone = customerPhone.value.trim();
             const phoneRegex = /^(0|\+84)[0-9]{9}$/;
 
-            if (!phoneRegex.test(customerPhone)) {
+            if (!phoneRegex.test(phone)) {
                 alert("Số điện thoại không hợp lệ!");
-                document.getElementById("customer-phone").focus();
+                customerPhone.focus();
                 return false;
             }
         }
 
+        // Kiểm tra chọn bàn
         if (dineIn.checked) {
 
             const selectedTable = document.querySelector(
@@ -195,87 +218,155 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (!validateOrder()) return;
 
+        // Tính tiền
         const subtotal = cart.reduce((total, item) => {
-            return total + Number(item.price) * Number(item.quantity || 1);
+
+            return total +
+                Number(item.price || 0) *
+                Number(item.quantity || 1);
+
         }, 0);
 
         const total = subtotal + SERVICE_FEE;
 
-        const orderMethod = dineIn.checked ? "Uống tại quán" : "Mang đi";
+        // Hình thức đặt hàng
+        const orderMethod = dineIn.checked
+            ? "Uống tại quán"
+            : "Mang đi";
 
+        // Lấy số bàn
         const selectedTable = document.querySelector(
             'input[name="table-number"]:checked'
         );
 
-        const customerName = document.getElementById("customer-name").value.trim();
-        const customerPhone = document.getElementById("customer-phone").value.trim();
-        const orderNote = document.getElementById("order-note").value.trim();
+        // Lấy thông tin khách hàng
+        const customerName = document.getElementById("customer-name");
+        const customerPhone = document.getElementById("customer-phone");
+        const orderNote = document.getElementById("order-note");
 
         // Tạo mã đơn hàng
         const orderId = "CC" + Date.now();
 
-        // Tạo dữ liệu đơn hàng
+        // ==================================
+        //       TẠO DỮ LIỆU ĐƠN HÀNG
+        // ==================================
+
         const order = {
+
             id: orderId,
 
             date: new Date().toLocaleString("vi-VN"),
 
             method: orderMethod,
 
-            table: dineIn.checked ? selectedTable.value : null,
+            table: dineIn.checked
+                ? selectedTable.value
+                : null,
 
             customer: {
-                name: takeAway.checked ? customerName : "",
-                phone: takeAway.checked ? customerPhone : ""
+
+                name: takeAway.checked
+                    ? customerName.value.trim()
+                    : "Khách tại quán",
+
+                phone: takeAway.checked
+                    ? customerPhone.value.trim()
+                    : ""
+
             },
 
-            note: takeAway.checked ? orderNote : "",
+            note: takeAway.checked && orderNote
+                ? orderNote.value.trim()
+                : "",
 
             products: cart.map(item => ({
+
                 id: item.id,
                 name: item.name,
                 price: Number(item.price),
                 quantity: Number(item.quantity || 1),
-                total: Number(item.price) * Number(item.quantity || 1)
+
+                total:
+                    Number(item.price) *
+                    Number(item.quantity || 1)
+
             })),
 
             subtotal: subtotal,
+
             serviceFee: SERVICE_FEE,
+
             total: total,
 
+            payment: "Thanh toán tại quầy",
+
             status: "Chờ xác nhận"
+
         };
 
-        // Lưu đơn hàng
-        let orders = JSON.parse(localStorage.getItem("orders")) || [];
+        // ==================================
+        //       LƯU ĐƠN HÀNG
+        // ==================================
 
-        orders.push(order);
+        try {
 
-        localStorage.setItem("orders", JSON.stringify(orders));
+            let orders = JSON.parse(
+                localStorage.getItem("orders")
+            ) || [];
 
-        // Xóa giỏ hàng
+            // Lưu lịch sử đơn hàng
+            orders.push(order);
+
+            localStorage.setItem(
+                "orders",
+                JSON.stringify(orders)
+            );
+
+            // Lưu đơn hàng vừa đặt
+            localStorage.setItem(
+                "lastOrder",
+                JSON.stringify(order)
+            );
+
+        } catch (error) {
+
+            alert("Không thể lưu đơn hàng. Vui lòng thử lại!");
+            console.error("Lỗi lưu đơn hàng:", error);
+
+            return;
+        }
+
+        // ==================================
+        //       XÓA GIỎ HÀNG
+        // ==================================
+
         localStorage.removeItem("cart");
 
-        alert(
-            "Đặt hàng thành công!\n" +
-            "Mã đơn hàng: " + orderId + "\n" +
-            "Tổng thanh toán: " + formatMoney(total)
-        );
-
-        // Cập nhật số lượng giỏ hàng
         cart = [];
 
         updateCartCount();
 
-        // Chuyển về trang sản phẩm
-        window.location.href = "product.html";
+        // ==================================
+        //       THÔNG BÁO VÀ CHUYỂN TRANG
+        // ==================================
+
+        alert(
+            "Đặt hàng thành công!\n\n" +
+            "Mã đơn hàng: " + orderId + "\n" +
+            "Hình thức: " + orderMethod + "\n" +
+            "Tổng thanh toán: " + formatMoney(total)
+        );
+
+        window.location.href = "success.html";
     }
 
     // ======================================
     //          SỰ KIỆN XÁC NHẬN
     // ======================================
 
-    confirmButton.addEventListener("click", confirmOrder);
+    if (confirmButton) {
+        confirmButton.addEventListener("click", confirmOrder);
+    }
 
     // ======================================
     //          KHỞI TẠO
